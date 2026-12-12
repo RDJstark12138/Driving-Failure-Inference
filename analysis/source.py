@@ -4,10 +4,7 @@ from scipy.stats import hypergeom
 from sklearn.metrics import average_precision_score
 from nuplan_transfer.selection_core import d_optimal_initial
 import gzip,math
-from zipfile import ZipFile,ZIP_DEFLATED
-
-def export(name,rows):
-    dump(OUT/'Source_Data'/(name+'.csv'),rows)
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 def history(a,q,start):
     valid=np.isfinite(a)
@@ -17,7 +14,7 @@ def history(a,q,start):
     remaining=np.setdiff1d(np.arange(n.size),start)
     return start+remaining[np.lexsort((remaining,-risk[remaining]))].tolist()
 
-def tj_analysis(t):
+def tj_analysis(t, export):
     Q=t.metrics
     ref=[]
     for family,first in [('PLUTO',0),('CaRL',20)]:
@@ -28,18 +25,18 @@ def tj_analysis(t):
                 ref.append(dict(family=family,display_id=f'{family[0]}{num:02d}',case_id=t.cases[i],objective=q,
                                 valid_scenes=int(np.isfinite(a).sum()),mean_score_pct=np.nanmean(a)*100))
     export('Fig2',ref)
-    curves=[];s1=[];s2=[];f5=[];f6=[]
+    curves=[];pool_counts=[];propensity_comparison=[];f5=[];f6=[]
     pool={}; baselines={}
     for j,q in enumerate(Q):
         for e in names:
             y=t.y[e][:,j]
             good=np.isfinite(y);bad=failure(y,q)
             pool[e,q]=(good,bad)
-            if j!=4:s1.append(dict(target=names[e],objective=q,failures=int(bad.sum()),valid_scenes=int(good.sum())))
+            if j!=4:pool_counts.append(dict(target=names[e],objective=q,failures=int(bad.sum()),valid_scenes=int(good.sum())))
         order=history(t.H[:,:,j],q,t.start)
         baselines[q]=order
         for m in ['historical','tabpfn']:
-            if j!=4:s2.append(t.result('E015',q,m,100,order if m=='historical' else None))
+            if j!=4:propensity_comparison.append(t.result('E015',q,m,100,order if m=='historical' else None))
         for b in B:
             for m in methods:
                 r=t.result('E015',q,m,b)
@@ -58,7 +55,7 @@ def tj_analysis(t):
                 f5.append(dict(panel=panel,target=names[e],objective=q,method=pretty[m],tests=100,
                                pool_tested_pct=20,valid_pool=int(common.sum()),pool_failures=n,failures=hits[m],
                                coverage_pct=pct(hits[m],n),random_failures=hits['random'],gain_pp=pct(hits[m]-hits['random'],n)))
-    export('Table_S1',s1);export('Table_S2',s2);export('Fig_S4',curves);export('Fig5',f5)
+    export('Table_S4',pool_counts);export('Table_S1',propensity_comparison);export('Fig_S2',curves);export('Fig5',f5)
     e='E015';q=Q[1];col=pool[e,q][1];ttc=pool[e,Q[6]][1]
     for panel,j in [('a',1),('b',6)]:
         for m in methods:
@@ -88,8 +85,8 @@ def tj_analysis(t):
         if m=='tabpfn':
             frozen=t.start+sorted(set(range(500))-set(t.start),key=lambda i:(score[0,i],i))
             assert frozen[:28]==idx[:28]
-    export('Fig_S2',ranks['svd'])
-    export('Fig_S1',[{k:v for k,v in row.items() if k!='panel'} for row in ap])
+    export('Fig_S3',ranks['svd'])
+    export('Fig_S4',[{k:v for k,v in row.items() if k!='panel'} for row in ap])
     f7=ranks['tabpfn']+[dict(panel='b',scene_id=s,scenario_number=i+1,at_fault=int(col[i])) for i,s in enumerate(t.ids)]
     for m,order in [('tabpfn',None),('frozen',frozen),('historical',baselines[q]),('random',None)]:
         for b in B:f7.append(dict(panel='c',**t.result(e,q,m,b,order)))
@@ -98,7 +95,7 @@ def tj_analysis(t):
     dump(OUT/'control_orders.csv',[dict(objective=metric,method=pretty[m],position=i+1,scene_id=t.ids[s])
         for metric,m,order in [(k,'historical',v) for k,v in baselines.items()]+[(q,'frozen',frozen)] for i,s in enumerate(order[:100])])
 
-def nuplan(check):
+def nuplan(check, export):
     z=np.load(NU/'reference.npz')
     index=read(NU/'scene_index.csv')
     valid=[int(r['original_index']) for r in index if r['eligible_index']]
@@ -135,7 +132,7 @@ def nuplan(check):
             r=dict(target='Pluto Hybrid',objective=q,method=pretty[m],tests=b,valid_tests=v,unknown=b-v,failures=n)
             full.append(dict(panel='abcdef'[metrics.index(q)],**r))
             if q in ['collision','offroad','completion']:main.append(dict(panel={'collision':'a','offroad':'b','completion':'c'}[q],**r))
-    export('Fig4',main);export('Fig_S5',full)
+    export('Fig4',main);export('Fig_S1',full)
     random_rest=np.random.default_rng(20261030).permutation(np.setdiff1d(np.arange(len(ids)),shared))
     assert list(random_rest[:450])==random_order[50:]
     print('nuPlan checkpoints matched',len(full),'D-optimal recomputed',check)
@@ -146,7 +143,7 @@ def ego(frame):
 def xy(a):
     return (a['x'],a['y'])
 
-def comparison(t):
+def comparison(t, export):
     target='Pluto Hybrid'
     idx=t.paths['E015',t.metrics[1],'tabpfn']
     y=t.y['E015'][idx,1]
@@ -162,7 +159,7 @@ def comparison(t):
     counts=[sum(r['target_failure']==a and r['reference_failure']==b for r in pairs) for a in [1,0] for b in [1,0]]
     assert counts==[16,26,6,52]
     print('Matched case',case,ber,counts)
-    export('Table_S3',pairs)
+    export('Table_S2',pairs)
     dump(OUT/'matching.csv',[dict(reference=c,balanced_error=x) for x,c,k in sorted(rates)])
     replays=json.load(gzip.open(T/'collision_replays.json.gz'))
     goals=json.loads((T/'goals.json').read_text())
@@ -172,9 +169,9 @@ def comparison(t):
         assert np.isclose(fr['time_s'],float(r['replay_time_s']))
         assert np.isclose(math.dist(xy(ego(fr)),goals[s]),float(r['distance_to_goal_m']),atol=1e-5)
         fig.append(dict(panel='a',model=target,**r))
-    for panel,s in [('c','east500-0234'),('d','east500-0190'),('S3','east500-0134')]:
+    for panel,s in [('c','east500-0234'),('d','east500-0190'),('S5','east500-0134')]:
         i=t.idx[s];rec=replays[s];hit=rec['events']['collision']['time_s']
-        if panel!='S3':
+        if panel!='S5':
             for k in [1,6,5,7]:
                 for model,v in [(target,t.y['E015'][i,k]),(case,t.H[j,i,k])]:
                     fig.append(dict(panel='b',model=model,scene_id=s,objective=t.metrics[k],score_0_1=v))
@@ -186,7 +183,7 @@ def comparison(t):
                 tracks.append(dict(panel=panel,model=target,scene_id=s,replay_time_s=frame['time_s'],from_collision_s=dt,
                                    final_second=int(dt>=-1.00001),actor=a['id'],is_ego=int(a['ego']),x_m=a['x'],y_m=a['y'],
                                    heading_rad=a['heading'],length_m=a['length'],width_m=a['width']))
-        if panel=='S3':export('Fig_S3',tracks)
+        if panel=='S5':export('Fig_S5',tracks)
         else:fig+=tracks
     export('Fig8',fig)
     contacts=json.loads((AG/'front_contact.json').read_text())
@@ -217,7 +214,7 @@ def comparison(t):
                      cross_confirmed_s=rec.get('cross',{}).get('confirmed') if model==target else None))
     export('Fig9',results)
 
-def settings():
+def settings(export):
     # Archived configuration, not fitted data. See response_predictors.py.
     from autodiagnose.recommendation.core.response_predictors import CASE_ORDER_SEED
     settings=[
@@ -230,19 +227,47 @@ def settings():
         ('SVD','continuous_prior','valid mean, fallback 0.5'),('SVD','regression','ridge or logistic with intercept'),
         ('SVD','regularization',4),('SVD','probability_clip','[0.0001,0.9999]'),
         ('SVD','single_class','shared intercept from historical means'),('SVD','no_observations','historical mean')]
-    export('Table_S4',[dict(method=m,setting=k,value=v) for m,k,v in settings])
+    export('Table_S3',[dict(method=m,setting=k,value=v) for m,k,v in settings])
 
-def build(t,rows,check):
-    export('Fig3',rows)
-    tj_analysis(t)
-    nuplan(check)
-    comparison(t)
-    settings()
-    folder=OUT/'Source_Data'
-    files=sorted(folder.glob('*.csv'))
-    assert len(files)==17
-    with ZipFile(OUT/'Source_Data.zip','w',ZIP_DEFLATED) as z:
-        for f in files:z.write(f,f.name)
-        z.write(ROOT/'analysis'/'DATA_DICTIONARY.md','README.md')
-    from .plots import panels
-    panels(folder,t)
+TJ_ITEMS = {'Fig2', 'Fig5', 'Fig6', 'Fig7', 'Fig_S2', 'Fig_S3', 'Fig_S4', 'Table_S1', 'Table_S4'}
+NUPLAN_ITEMS = {'Fig4', 'Fig_S1'}
+CASE_ITEMS = {'Fig8', 'Fig9', 'Fig_S5', 'Table_S2'}
+ITEMS = TJ_ITEMS | NUPLAN_ITEMS | CASE_ITEMS | {'Fig3', 'Table_S3'}
+
+
+def build(t, rows, check, item='all'):
+    requested = ITEMS if item == 'all' else {item}
+    folder = OUT / 'Source_Data'
+    written = set()
+
+    def export(name, records):
+        if name in requested:
+            dump(folder / (name + '.csv'), records)
+            written.add(name)
+
+    export('Fig3', rows)
+    if requested & TJ_ITEMS:
+        tj_analysis(t, export)
+    if requested & NUPLAN_ITEMS:
+        nuplan(check, export)
+    if requested & CASE_ITEMS:
+        comparison(t, export)
+    if 'Table_S3' in requested:
+        settings(export)
+    if written != requested:
+        raise ValueError(f'Missing source data for {requested - written}')
+
+    if item == 'all':
+        # Stable paths, timestamps and line endings for the published archive.
+        dictionary = (ROOT / 'analysis' / 'DATA_DICTIONARY.md').read_text(encoding='utf-8')
+        (folder / 'README.md').write_text(dictionary, encoding='utf-8', newline='\n')
+        files = [folder / (name + '.csv') for name in sorted(ITEMS)] + [folder / 'README.md']
+        with ZipFile(OUT / 'Source_Data.zip', 'w') as archive:
+            for file in files:
+                member = ZipInfo(file.name)
+                member.create_system = 3
+                member.external_attr = 0o100644 << 16
+                archive.writestr(member, file.read_bytes(), compress_type=ZIP_DEFLATED)
+    if item == 'all' or item.startswith('Fig'):
+        from .plots import panels
+        panels(folder, t, requested)
