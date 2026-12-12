@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "head-autodiagnose"
+version = "0.3.0"
+description = "Reference-response diagnosis and budgeted scenario testing for autonomous planners"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "numpy>=1.23.5,<3",
+  "scipy>=1.10,<2",
+]
+
+[project.optional-dependencies]
+diagnosis = ["openai>=2"]
+sae = ["torch>=2.5,<3"]
+tabpfn = ["tabpfn==2.2.1", "torch>=2.5,<3"]
+plots = ["matplotlib>=3.7,<4"]
+dev = ["pytest>=7,<9", "build>=1,<2", "shapely>=1.8,<3"]
+
+[project.scripts]
+autodiagnose = "autodiagnose.__main__:main"
+head-autodiagnose = "autodiagnose.__main__:main"
+
+[tool.setuptools.package-data]
+"autodiagnose.behavior_diagnostics.event_engine" = ["*.json"]
+"autodiagnose.behavior_diagnostics.numeric" = ["*.json"]
+"autodiagnose.behavior_diagnostics" = ["contracts/*.json"]
+"autodiagnose.models" = ["*.json"]
+"autodiagnose.simulation.adapters" = ["*.json"]
+"autodiagnose.diagnosis.five_agents" = ["*.html"]

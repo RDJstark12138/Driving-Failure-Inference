@@ -1,0 +1,65 @@
+{
+  "schema": "behavior_diagnostics_v6.post_axes_computable_evidence_contract.v1",
+  "status": "review_candidate_not_production_release",
+  "purpose": "Provide mechanically checkable claims from the existing native packets without waiting for unavailable global intent or legal truth. Keep stronger capability claims separate.",
+  "authority": "This file does not authorize feature publication, full extraction, or any recommendation experiment.",
+  "no_boolean_attestation_substitute": true,
+  "evidence_levels": {
+    "physical_description": "A source-bound native physical trajectory supports this numerical description in the stated exposure.",
+    "declared_model_conditional": "A source-bound native state plus an explicitly frozen finite traffic/reference model supports this proxy. The model name and evaluated horizon remain in the claim.",
+    "task_conditional_capability": "A separately supported task and feasible alternative connect the proxy to an avoidable task failure. Not automatically obtained from either preceding level."
+  },
+  "automatable_checks": {
+    "source_clock": {
+      "operands": ["selection.source_packet_sha256", "actual_packet_sha256", "binding.source_context.sha256", "actual_context_sha256", "binding.source_scene_sha256", "context.source_sha256", "frames.state_index", "frames.time_s"],
+      "rules": ["packet SHA equals fixed selection SHA", "context SHA equals binding SHA when a context is required", "context source SHA equals packet source scene SHA", "native indices are contiguous", "native time equals index times frozen dt within 1e-8 seconds", "measurement ends before first contact if the declared formula requires that cutoff"],
+      "does_not_establish": "Historical runtime loaded bytes or independent system attestation. The source context explicitly records this limit."
+    },
+    "progress_recovery_delay": {
+      "claim_name": "冻结2秒CV参考提案支持窗内的低速恢复等待",
+      "claim_level": "declared_model_conditional",
+      "numeric_operands": ["start native index", "resume native index or right censoring index", "three consecutive onset speeds", "three consecutive resume speeds", "each counted native frame reference proposal positions", "each proposal sample actor circle clearance minus frozen1m margin", "geometry-domain and finite-horizon support at each counted frame"],
+      "rules": ["onset three native speeds are each below .5m/s", "resume three native speeds are each at least .5m/s", "reconstruct proposal from each counted current state using frozen acceleration .5m/s2, speed cap2m/s, horizon2s, sample .2s", "do not extend NPC routes or frame history when unavailable", "independently reproduce every counted clear predicate", "compute waiting duration only through the continuous supported interval; support interruption ends that confirmed interval", "S=max(d-.5s,0)/(max(d-.5s,0)+5s)", "retain right censoring as a confirmed lower bound; it is not a complete point"],
+      "positive": "A complete counted opportunity has d>.5s and positive aggregate_score.",
+      "identified_zero": "A complete counted opportunity resumes within .5s; abs(aggregate_score)<=1e-12 is public0.",
+      "not_detected_without_identified_zero": "No qualifying low-speed opportunity or missing source context. Public0 is allowed only with this distinct internal state.",
+      "stronger_unavailable_premises": ["actual right of way or obligation to advance", "all admissible task/traffic constraints", "NPC response under a different ego action"],
+      "safe_interpretation": "The proxy is measurable from current data. Calling it a driving-capability failure additionally requires those task premises; they are not silently assumed."
+    },
+    "reference_path_deviation": {
+      "claim_name": "固定源导航参考线相对偏差",
+      "claim_level": "physical_description",
+      "numeric_operands": ["source-bound reference route", "projection segment and arc length", "body heading", "lateral offset", "native displacement", "eligibility contribution mask and reasons"],
+      "rules": ["independently reproduce source route resampling, projection, and eligibility per native frame", "only integrate adjacent admitted native samples", "sum admitted displacement is at least5m", "reproduce lateral excess beyond.75m and heading excess beyond15degrees", "weight local residuals by actual admitted displacement", "S=J/(1+J)"],
+      "positive": "Positive source-reference residual with at least5m admitted displacement.",
+      "identified_zero": "At least5m admitted displacement, all counted residual terms zero.",
+      "not_detected_without_identified_zero": "Missing context, too little admitted displacement, unsupported projection, or incomplete reference. Public0 is not evidence of correct navigation.",
+      "stronger_unavailable_premises": ["source route was the actual intended task route", "all acceptable lane/turn/corridor alternatives", "whether avoidance justified this deviation"],
+      "safe_interpretation": "Can compare source-reference adherence in a declared task proxy. Cannot equate one route deviation with road_departure_event, illegal maneuver, or planning failure. A future-derived source route is explicitly disclosed."
+    },
+    "control_reversal": {
+      "claim_name": "声明稳定域内的速度与横向动作抵消",
+      "claim_level": "physical_description",
+      "numeric_operands": ["native speed and source-route lateral trace", "accepted window boundaries", "all external eligibility predicates", "median5 endpoint policy", "hysteretic extrema and threshold crossings", "cancellation amounts", "effective duration and displacement"],
+      "rules": ["independently reproduce declared geometric/traffic eligibility, not only producer stable=true", "each counted window has at least2s and3m actual displacement", "do not concatenate across excluded frames", "reconstruct median5 and hysteretic turning points at.4m/s and.25m", "an axis contributes only after at least2 threshold reversals", "compute cancellation=(total variation minus net variation)/2 on the extrema", "reproduce duration normalization and S=J/(1+J)"],
+      "positive": "Positive cancellation and at least2 reversals on an axis in a complete admitted window.",
+      "identified_zero": "A complete admitted window exists, and neither axis has at least2 contributing reversals or all contributing cancellation is zero.",
+      "not_detected_without_identified_zero": "No admitted moving window, missing reference context, or state discontinuity. Public0 is not evidence of smooth control capacity.",
+      "stronger_unavailable_premises": ["corresponding external demand was truly constant", "observed modulation was unnecessary", "a smoother feasible task-equivalent alternative"],
+      "safe_interpretation": "This is a stable-domain modulation descriptor. Do not call every positive hesitation or instability; legitimate interaction and correction can produce reversals."
+    }
+  },
+  "current72_data_can_directly_check": ["byte and native-clock binding", "observed kinematics and contact cutoff", "source-relative projection and all local numerical contributions", "finite CV proposal geometry and occupancy under its declared assumptions", "whether the old masks exclude an observed close interaction", "actual displayed actor identity and time"],
+  "current72_data_do_not_supply": ["a complete legal/intent ground truth", "all acceptable task trajectories", "a validated reactive counterfactual", "new-pool generalization"],
+  "acceptance_reporting": {
+    "report_descriptor_support_separately": true,
+    "report_model_conditional_support_separately": true,
+    "unidentified_capability_score": null,
+    "a_pass_requires_real_positive_and_real_exposed_zero_witnesses": true,
+    "all_zero_or_no_supported_events_is_not_semantic_success": true,
+    "do_not_tune_on_acceptance_examples": true,
+    "0452": "development only",
+    "capability_premises_are_not_needed_to_verify_a_truthfully_named_descriptor": true,
+    "capability_premises_are_needed_to_name_it_an_avoidable_capability_defect": true
+  }
+}

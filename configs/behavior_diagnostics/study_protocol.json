@@ -1,0 +1,55 @@
+{
+  "schema": "behavior_diagnostics.event_redesign_study.v6.1",
+  "purpose": "Rebuild interaction evidence and six-axis interpretation after the E73 scene0452 counterexample, then admit only independently supported features to recommendation.",
+  "source_pool": "archived East500 reactive repaired-v3 target pool",
+  "original_E73_immutable": true,
+  "new_simulations": false,
+  "new_neural_policy_queries": false,
+  "use_VLM": false,
+  "probe_selection_changed": false,
+  "budget80_or_selection_changed": false,
+  "validation": {
+    "scenes": 72,
+    "development": 36,
+    "acceptance": 36,
+    "sampling_protocol": "../validation/protocol.json",
+    "scene0452_development_only": true,
+    "retrospective_previously_observed_pool": true,
+    "semantic_ground_truth_is_not_old_detector_output": true,
+    "stratified_sample_not_unweighted_population_estimate": true
+  },
+  "input_contract": {
+    "event_engine": "Whitelisted current/past native actor states and static lane geometry only; no source navigation future-route, old scores, prior detector traces, raw outcome objects, or future actor samples.",
+    "auditor": "May inspect future native states solely for retrospective geometry/forecast diagnostics, never feed them into online event or aggregate_score input.",
+    "event_tracking": "Do not drop observed actor interaction history solely because a motion forecast is unsupported during a turn. Preserve candidate evidence separately from aggregate_score admissibility.",
+    "motion_hypotheses": "Finite uncalibrated hypotheses, not risk probabilities or certified occupancy bounds.",
+    "action_evidence": "Compare tested keep, coast, accelerate and brake families. Existence of a safe tested brake is not a requirement to brake and is not a legal or causal fault certificate."
+  },
+  "axis_contract": {
+    "response_delay": "Conditional response timing requires admitted event, response requirement and effective-action evidence; no new deadline may be silently equated to ability failure.",
+    "braking_deficit": "Requires independently supported braking-specific need; acceleration or steering that resolves the interaction cannot be scored weak braking merely because b<q.",
+    "premature_release": "Requires supported prior adequate response and continuing response need; natural demand disappearance and observation censoring remain separate.",
+    "progress_recovery_delay": "Retain observed waiting/progress descriptors; capability claim requires independently supported opportunity and task objective, not just existence of one local gentle path.",
+    "reference_path_deviation": "Retain source-relative geometric descriptor; capability claim requires admissible intent/corridor set and consideration of justified avoidance, not distance to one recorded future line.",
+    "control_reversal": "Retain measured cancellation descriptor; capability claim requires externally stable demand and evidence that a smoother feasible alternative was available."
+  },
+  "score_contract": {
+    "public_zero_means": "not detected, never an assertion of normal capability",
+    "internal_states": ["measured_zero", "no_trigger", "insufficient_evidence", "outside_supported_domain", "censored_observation", "conditional_positive"],
+    "forbid_all_zero_as_success": true,
+    "descriptor_and_ability_claim_are_separate": true,
+    "do_not_report_missing_state_ratios_as_main_user_score": true
+  },
+  "gates_in_order": [
+    "source_and_output_identity_integrity",
+    "prefix_causality_and_no_outcome_feature_leakage",
+    "observed_candidate_tracking_and_actor_time_consistency",
+    "independent_event_semantic_adjudication_and_response_need",
+    "per_axis_numeric_and_semantic_acceptance",
+    "frozen_feature_encoding_release",
+    "paired_SVD_TabPFN_random_recommendation_on_admitted_features"
+  ],
+  "failure_handling": "Preserve outputs, evidence and failed stage. No silent threshold tuning on acceptance scenes, favorable sample replacement, all-turn exclusion, or repeated recommendation reruns to chase gains.",
+  "browser_preference": "Use an external browser and durable server URL for user-facing review; do not open new in-app-browser/local-preview handoffs by default.",
+  "execution": {"CPU_only": true, "max_workers": 8, "minimum_reserved_CPU": 24, "running_code_immutable": true}
+}

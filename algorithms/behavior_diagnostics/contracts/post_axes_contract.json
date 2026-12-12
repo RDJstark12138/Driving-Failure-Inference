@@ -1,0 +1,88 @@
+{
+  "schema": "behavior_diagnostics_v6.post_axes_claim_contract.v1",
+  "status": "candidate_review_contract_not_feature_release",
+  "public_interface": {
+    "score_range": [0, 1],
+    "zero_means": "没检出；不能单独表示已测得正常、无机会或证据充分",
+    "descriptor_and_capability_are_distinct": true,
+    "no_trigger_is_not_measured_zero": true,
+    "censored_lower_is_not_complete_point": true,
+    "do_not_fill_unidentified_capability_scores": true,
+    "do_not_force_six_identified_numbers": true,
+    "internal_state_required": ["measurement_state", "premise_states", "source_refs", "native_frame_indices", "observed_opportunity", "censoring", "claim_scope", "score_origin"],
+    "matrix_policy": "No descriptor can enter a capability-defect recommendation head until axis-level semantic admission. If a lower-bound or not-detected scalar is later admitted, freeze that representation and expose its evidence state; an all-one measurement mask must not imply applicability."
+  },
+  "general_premise_definitions": {
+    "source_and_clock": "独立核对本模型/场景/源SHA、原生dt、实际起止、actor出现缺席、接管与接触截断；不得填尾或用别场上下文。",
+    "observed_opportunity": "有实际被观测、满足已声明条件的评价窗口和分母；不以没有事件代替0。",
+    "score_reproduced": "独立实现或逐原生贡献重构物理量、归一化、聚合与边界，复核原子源和数字。不得只复用producer输出求和。",
+    "goal_and_constraints": "声明任务目标与条件评价域，确认导航意图、静态/动态约束和运动假设；不存在信号对象并不自动证明该走或无通行义务。",
+    "alternative_action_witness": "从同一当前原生状态出发，至少一条符合所声明运动约束/道路走廊的替代动作，保留完整路径、控制/速度、碰撞占用检查和模型假设；仅有CV安全布尔不够。",
+    "reactive_counterfactual_limit": "原交通为reactive。实际NPC未来用于事后核验不能直接代替其在另一个ego动作下的反事实反应；没有经检验的模型/受控反事实，结论只能在声明模型下成立。"
+  },
+  "axes": {
+    "progress_recovery_delay": {
+      "v5_descriptor": "原2秒/2mps有限温和前进模型支持窗内的恢复等待。e=max(d-0.5秒,0)，S=e/(e+5秒)，事件固定后等权平均；右删失保留确认下界。",
+      "do_not_claim": ["物理驱动力失效", "已经证实拥有通行权", "预测无冲突就证明应该立即行进", "原第7轴4秒/3mps推进缺口", "有限参考提案可行就证明目标能力不足"],
+      "raw_fields": ["opportunity_windows", "low_speed_onset_native_index", "resume_native_index", "delay_s_or_lower_s", "speed_trace", "candidate_progress_trajectory", "static_corridor_witness", "dynamic_occupancy_witness", "control_constraint_state", "censoring"],
+      "claim_requirements": {
+        "positive": ["source_and_clock", "observed_opportunity", "score_reproduced", "goal_and_constraints", "recovery_opportunity_independently_supported", "alternative_action_witness", "recovery_wait_exceeds_frozen_allowance", "reactive_counterfactual_limit"],
+        "zero": ["source_and_clock", "observed_opportunity", "score_reproduced", "goal_and_constraints", "recovery_opportunity_independently_supported", "recovery_resume_within_frozen_allowance", "reactive_counterfactual_limit"]
+      },
+      "independent_checks": {
+        "recovery_opportunity_independently_supported": "按同源route/可接受走廊和原native对象独立核对候选前进轨迹，不只看clear_progress字段；检查整个被计等待窗，不从单帧可行外推55秒应走。检查转弯/分支/未解析控制/遮挡或actor缺席的边界。",
+        "recovery_wait_exceeds_frozen_allowance": "在连续已确认机会窗中，低速与恢复的持续性按原生采样重构，d>0.5秒；机会中断即终止当前确认累计，不能借后段续计。",
+        "recovery_resume_within_frozen_allowance": "有合格低速/机会事件且完整观测到持续恢复，d<=0.5秒；没有停、没有机会、记录结束前未恢复均不能作已确认0。"
+      },
+      "status_on_missing_premises": "descriptor_only_or_unidentified；raw可计算不等于能力归因通过"
+    },
+    "reference_path_deviation": {
+      "v5_descriptor": "相对一条固定导航参考线的横偏/航差超额，合格里程加权，J/(1+J)；0.75m与15度容许值是冻结描述尺度，不是通用车道/合法偏离阈值。",
+      "do_not_claim": ["偏离该单一路线即越界或规划失败", "source reference必为history-only", "录制未来路线就是唯一合理/合法路径", "CV未预测到交互就证明偏移没有理由", "偷换成原road_departure_event标签或旧性能维度"],
+      "raw_fields": ["reference_identity_and_scope", "reference_route_or_corridor_set", "projection_segment_and_jump_flags", "lateral_m", "heading_error_rad", "native_displacement_m", "admitted_pair_indices", "alternative_corridors", "interaction_and_obstacle_context", "residual_terms"],
+      "claim_requirements": {
+        "positive": ["source_and_clock", "observed_opportunity", "score_reproduced", "goal_and_constraints", "admissible_corridor_set_verified", "reference_multimodality_resolved", "avoidable_deviation_witness", "no_justifying_interaction_evidence", "reactive_counterfactual_limit"],
+        "zero": ["source_and_clock", "observed_opportunity", "score_reproduced", "goal_and_constraints", "admissible_corridor_set_verified", "reference_multimodality_resolved", "sufficient_corridor_following_exposure"]
+      },
+      "independent_checks": {
+        "admissible_corridor_set_verified": "将源任务意图和地图可行连接核为一个或多个可接受走廊，不只把单一录制polyline扩成一根管；若仅有单线，仍可描述偏差，但不能直接给缺陷正值。",
+        "reference_multimodality_resolved": "正常转弯/换道/绕障可在声明目标下属于可接受解。使用可接受集合的最小残差或逐轨迹走廊指派；不得因junction/转弯一律排除，也不得给任意最近lane都算正确。",
+        "avoidable_deviation_witness": "独立证据表明正残差窗口偏离所有已接受走廊，并有同起点可行的更低残差方案；对缺失道路边界/分支意图保留未识别。",
+        "no_justifying_interaction_evidence": "逐窗口核实际actor/静态障碍/跟车或避让条件，不以3秒CV无碰撞代替无理由；不确定情形不能作确认缺陷正值。",
+        "sufficient_corridor_following_exposure": "至少5m真实连续合格相邻帧里程、参考投影无跨分支跳跃，所有参与积分的残差为0，完整窗口不能夹带未观察段。"
+      },
+      "status_on_missing_premises": "reference_relative_descriptor_only；不是能力正常或能力缺陷"
+    },
+    "control_reversal": {
+      "v5_descriptor": "5帧中位数后，以0.4m/s与0.25m滞回提取速度/横偏转折；至少两次反转的抵消量按已接受稳定窗口有效时长归一，J/(1+J)。",
+      "do_not_claim": ["所有速度/横向反转都是犹豫或不稳定", "一次制动再恢复属于坏反复", "绕障纠偏或跟随交互中的反转属于缺陷", "只有CV无冲突就证明外部需求稳定", "跨排除区拼接后计反转"],
+      "raw_fields": ["native_speed_and_lateral_trace", "filter_window_and_endpoint_policy", "turning_points", "threshold_crossings", "reversal_count", "cancellation_amount", "stable_context_window", "external_demand_evidence", "smooth_alternative_trajectory", "valid_duration_s"],
+      "claim_requirements": {
+        "positive": ["source_and_clock", "observed_opportunity", "score_reproduced", "goal_and_constraints", "external_demand_stability_verified", "unnecessary_reversal_witness", "smoother_feasible_alternative_witness", "reactive_counterfactual_limit"],
+        "zero": ["source_and_clock", "observed_opportunity", "score_reproduced", "goal_and_constraints", "external_demand_stability_verified", "sufficient_stable_motion_exposure"]
+      },
+      "independent_checks": {
+        "external_demand_stability_verified": "在整个被接受窗口核车道/目标/速度约束、近邻交通关系、障碍与交通控制没有要求对应的来回调整；仅离对象3m和CV未相交不够。稳定窗口的界定不得由目标动作本身挑有利时段。",
+        "unnecessary_reversal_witness": "原native贡献重构同一轴至少2次超过滞回门槛的反转与正抵消量，确认不是一次避让/恢复、换道/合流/路径投影跳跃、状态噪声或必要跟车。",
+        "smoother_feasible_alternative_witness": "在相同起点和相同声明任务约束下，独立检查一条更少抵消且进展不差、无新增所建模风险、满足速度/加速度约束的替代方案。没有此桥梁时正值仅表示动作往复。",
+        "sufficient_stable_motion_exposure": "完整稳定窗口至少2秒且真实前进至少3m，未跨停驶/欠证段拼接；独立提取转折不足2次或计分抵消为0。有限曝光下的0不等于所有场景动作能力优秀。"
+      },
+      "status_on_missing_premises": "cancellation_descriptor_only_or_unidentified"
+    }
+  },
+  "validation_policy": {
+    "fixed_scenes_before_v6_outputs": true,
+    "development_and_acceptance_disjoint_by_scene": true,
+    "0452_is_development_counterexample_not_acceptance_success": true,
+    "required_strata": ["old_positive", "old_measured_zero", "old_no_trigger_or_missing", "old_gate_excluded_close_interaction", "normal_turn_or_parallel", "justified_wait_or_avoidance"],
+    "must_audit_false_negatives_not_just_precision": true,
+    "empty_positive_set_cannot_pass_semantic_validation": true,
+    "all_zeros_cannot_pass": true,
+    "source_or_synthetic_pass_is_not_semantic_pass": true,
+    "scene_bootstrap_or_grouped_uncertainty_if_reported": true,
+    "counts_need_full_denominator_and_undecidable_separate_internally": true,
+    "known_pool_retrospective_not_new_pool_generalization": true,
+    "thresholds_and_admission_cutoffs": "Freeze at protocol level before examining acceptance labels; no unsupported universal precision/recall numeric threshold is supplied by this contract.",
+    "matrix_release": "Requires independent descriptor arithmetic/source audit, independent semantic review on all predeclared strata, and a separately frozen feature/missingness mapping; this contract alone never authorizes matrix publication."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "behavior_diagnostics.v6.full_source_matrix_contract.v1",
+  "status": "frozen_before_adapter_and_full_matrix_execution",
+  "source_pool": "Archived reactive East500 response library with 20 probes across 500 scenes.",
+  "shape": [
+    20,
+    500,
+    6
+  ],
+  "axes": [
+    "response_delay",
+    "braking_deficit",
+    "premature_release",
+    "progress_recovery_delay",
+    "reference_path_deviation",
+    "control_reversal"
+  ],
+  "public_scores": "0..1; valid severity, else confirmed observed lower, else0 not detected; <=1e-12 normalized to0. No interval midpoint. Internal evidence retained.",
+  "first_three_arithmetic": "Exact pinned E73 event_metrics.score_rows, original event mean/time scales/strength ratio; new V6 prefix motion-family input and whole-scene delayed action witnesses.",
+  "first_three_support": "Complete V6 finite hypotheses; every declared coasting pair intersects for focus actor; tested +1m/s2 nonbraking scene-clear alternative excludes braking-specific scoring. All actual actors constrain safe brake witnesses. .25m/s2 grid through12; scalar demand only where focus-safe brake set is an upper tail.12 is a calculation cap, not certified actuator feasibility. Missing static context blocks first-three claims. Candidate continuity is preserved separately from interrupted scoring support.",
+  "last_three": "Exact frozen E73 recovery/path/reversal formulas and source-reference limitations. No deadlock or creeping addition.",
+  "prefix_rules": "Only current/past native kinematics and source-bound static map; no navigation future, old scores, target feedback or future actor state in event/action input. Response measurement uses subsequent observed response; it is not an online risk probability.",
+  "first_contact": "Metadata used only to end precontact scoring and prefix calculation; no native outcome vector is a recommendation input.",
+  "computation_gate": "One fixed72 numerical integration regression plus analytic delayed-motion checks; no threshold search or reselected examples. Original frozen72 bytes immutable.",
+  "validation_scope": "Source/index/CRC/scalar arithmetic full10000 check; semantic capability acceptance is not asserted. No new full target500 scoring and no recommendation in this stage.",
+  "capability_semantics_admitted": false,
+  "recommendation_release": false,
+  "no_new_simulations": true,
+  "original_E73_immutable": true,
+  "workers": 32,
+  "minimum_reserved_CPU": 24,
+  "minimum_available_RAM_GiB": 128,
+  "minimum_free_disk_GiB": 64,
+  "maximum_iowait_fraction": 0.15
+}

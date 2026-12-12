@@ -1,0 +1,8 @@
+{
+  "data_root": "../HuggingFace",
+  "output": "results",
+  "private_root": "../Submission_Check/private",
+  "targets": {"E015":"Pluto Hybrid","E017":"DriveRL-2400","E010":"Rule Expert"},
+  "thresholds": {"driving_quality_score":0.5,"ego_progress_along_expert_route":0.95},
+  "pool":500,"initial":20,"batch":8,"rounds":10
+}

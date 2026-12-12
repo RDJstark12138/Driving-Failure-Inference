@@ -1,0 +1,11 @@
+{
+  "version": "diagnosis-findings-v1",
+  "minimum_evaluable": 10,
+  "minimum_abnormal": 3,
+  "minimum_ratio": 0.3,
+  "continuous_thresholds": {
+    "driving_quality_score": 0.5,
+    "ego_progress_along_expert_route": 0.95,
+    "arrival_efficiency": 0.5
+  }
+}

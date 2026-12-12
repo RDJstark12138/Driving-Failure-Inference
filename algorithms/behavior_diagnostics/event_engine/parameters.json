@@ -1,0 +1,21 @@
+{
+  "schema": "behavior_diagnostics.v6.prefix_event_parameters.v1",
+  "native_dt_s": 0.1,
+  "forecast_horizon_s": 3.0,
+  "forecast_sample_dt_s": 0.1,
+  "history_windows_s": [0.3, 0.8],
+  "minimum_history_s": 0.3,
+  "observed_near_gap_m": 1.0,
+  "candidate_release_grace_s": 0.5,
+  "lane_match_max_distance_m": 2.2,
+  "lane_match_max_angle_deg": 45.0,
+  "maximum_lane_hypotheses": 4,
+  "actions_acceleration_mps2": {
+    "continue_observed_motion": null,
+    "coast": 0.0,
+    "accelerate_1": 1.0,
+    "brake_1": -1.0,
+    "brake_3": -3.0
+  },
+  "model_scope": "Finite uncalibrated kinematic hypotheses and action probes. Not collision_event probability, legal priority, actuator feasibility, response obligation, or ability-defect truth."
+}

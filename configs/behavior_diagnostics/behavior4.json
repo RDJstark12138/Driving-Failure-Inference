@@ -1,0 +1,54 @@
+{
+  "schema": "autodiagnose.behavior4.v1",
+  "matrix_group": "behavior4",
+  "mixed_matrix_group": "mixed10",
+  "native_dt_s": 0.1,
+  "metrics": [
+    {
+      "id": "interaction_risk_mitigation_shortfall",
+      "type": "continuous",
+      "ranking_directions": [
+        "high"
+      ],
+      "formula": "local_fixed_recorded_npc_reference",
+      "label_zh": "交互风险缓解不足"
+    },
+    {
+      "id": "low_speed_recovery_wait",
+      "type": "continuous",
+      "ranking_directions": [
+        "high"
+      ],
+      "formula": "supported_delay_over_delay_plus_two_seconds",
+      "label_zh": "低速通行恢复等待"
+    },
+    {
+      "id": "navigation_reference_path_deviation",
+      "type": "continuous",
+      "ranking_directions": [
+        "high"
+      ],
+      "formula": "eligible_distance_weighted_reference_residual",
+      "label_zh": "导航参考路径偏差"
+    },
+    {
+      "id": "front_vehicle_passage_action",
+      "type": "continuous",
+      "ranking_directions": [
+        "high",
+        "low"
+      ],
+      "formula": "v5_observed_lateral_action_and_passage",
+      "interpretation": "observed action",
+      "label_zh": "前车通行主动程度"
+    }
+  ],
+  "statuses": [
+    "point",
+    "unknown",
+    "no_exposure",
+    "censored"
+  ],
+  "censored_bounds": "score interval when identified",
+  "matrix_value": "exact point or null"
+}

@@ -1,0 +1,405 @@
+{
+  "schema": "autodiagnose.casebook.input.v1",
+  "cases": [
+    {
+      "case_id": "w512_k16_seed0_f266_zero",
+      "historical_label": "D01",
+      "role": "probe",
+      "model_id": "pluto",
+      "checkpoint_sha256": "ce60d7c854d10b310c4e1705099d799a6ea008baa4288e668626f4a2f22943e1",
+      "trajectory_scoring": {
+        "mode": "neural_only",
+        "rule_weight": 0.0,
+        "learning_weight": 1.0
+      },
+      "sae": {
+        "mode": "ablate",
+        "checkpoint": "weights/sae/w512_k16_seed0.pt",
+        "checkpoint_sha256": "5e12c4c8428e582de7ae0a6ae6dc4b8aac26ef58621e69a4d1fd029e5288593d",
+        "feature": 266,
+        "scale": 0.0
+      },
+      "checkpoint": "weights/pluto/pluto_1M_aux_cil.ckpt"
+    },
+    {
+      "case_id": "w1024_k64_seed0_f679_zero",
+      "historical_label": "D02",
+      "role": "probe",
+      "model_id": "pluto",
+      "checkpoint_sha256": "ce60d7c854d10b310c4e1705099d799a6ea008baa4288e668626f4a2f22943e1",
+      "trajectory_scoring": {
+        "mode": "neural_only",
+        "rule_weight": 0.0,
+        "learning_weight": 1.0
+      },
+      "sae": {
+        "mode": "ablate",
+        "checkpoint": "weights/sae/w1024_k64_seed0.pt",
+        "checkpoint_sha256": "d9c7c35ba505f82e6508c4eb78775f0205e31ac8dc7b513ed5402dc5d0a87521",
+        "feature": 679,
+        "scale": 0.0
+      },
+      "checkpoint": "weights/pluto/pluto_1M_aux_cil.ckpt"
+    },
+    {
+      "case_id": "w512_k16_seed0_f314_zero",
+      "historical_label": "D03",
+      "role": "probe",
+      "model_id": "pluto",
+      "checkpoint_sha256": "ce60d7c854d10b310c4e1705099d799a6ea008baa4288e668626f4a2f22943e1",
+      "trajectory_scoring": {
+        "mode": "neural_only",
+        "rule_weight": 0.0,
+        "learning_weight": 1.0
+      },
+      "sae": {
+        "mode": "ablate",
+        "checkpoint": "weights/sae/w512_k16_seed0.pt",
+        "checkpoint_sha256": "5e12c4c8428e582de7ae0a6ae6dc4b8aac26ef58621e69a4d1fd029e5288593d",
+        "feature": 314,
+        "scale": 0.0
+      },
+      "checkpoint": "weights/pluto/pluto_1M_aux_cil.ckpt"
+    },
+    {
+      "case_id": "w1024_k64_seed0_f40_zero",
+      "historical_label": "D04",
+      "role": "probe",
+      "model_id": "pluto",
+      "checkpoint_sha256": "ce60d7c854d10b310c4e1705099d799a6ea008baa4288e668626f4a2f22943e1",
+      "trajectory_scoring": {
+        "mode": "neural_only",
+        "rule_weight": 0.0,
+        "learning_weight": 1.0
+      },
+      "sae": {
+        "mode": "ablate",
+        "checkpoint": "weights/sae/w1024_k64_seed0.pt",
+        "checkpoint_sha256": "d9c7c35ba505f82e6508c4eb78775f0205e31ac8dc7b513ed5402dc5d0a87521",
+        "feature": 40,
+        "scale": 0.0
+      },
+      "checkpoint": "weights/pluto/pluto_1M_aux_cil.ckpt"
+    },
+    {
+      "case_id": "w1024_k16_seed0_f582_zero",
+      "historical_label": "D05",
+      "role": "probe",
+      "model_id": "pluto",
+      "checkpoint_sha256": "ce60d7c854d10b310c4e1705099d799a6ea008baa4288e668626f4a2f22943e1",
+      "trajectory_scoring": {
+        "mode": "neural_only",
+        "rule_weight": 0.0,
+        "learning_weight": 1.0
+      },
+      "sae": {
+        "mode": "ablate",
+        "checkpoint": "weights/sae/w1024_k16_seed0.pt",
+        "checkpoint_sha256": "5ab9fb2b21e5df75903f67e2194241779ad39d76782296d3a2808549febf663b",
+        "feature": 582,
+        "scale": 0.0
+      },
+      "checkpoint": "weights/pluto/pluto_1M_aux_cil.ckpt"
+    },
+    {
+      "case_id": "w1024_k32_seed0_f491_zero",
+      "historical_label": "D06",
+      "role": "probe",
+      "model_id": "pluto",
+      "checkpoint_sha256": "ce60d7c854d10b310c4e1705099d799a6ea008baa4288e668626f4a2f22943e1",
+      "trajectory_scoring": {
+        "mode": "neural_only",
+        "rule_weight": 0.0,
+        "learning_weight": 1.0
+      },
+      "sae": {
+        "mode": "ablate",
+        "checkpoint": "weights/sae/w1024_k32_seed0.pt",
+        "checkpoint_sha256": "9bac8ae439d1967b5b271e9e03b26d68d062ba513bec80ff76452cdf84315295",
+        "feature": 491,
+        "scale": 0.0
+      },
+      "checkpoint": "weights/pluto/pluto_1M_aux_cil.ckpt"
+    },
+    {
+      "case_id": "w256_k16_seed0_f100_zero",
+      "historical_label": "D07",
+      "role": "probe",
+      "model_id": "pluto",
+      "checkpoint_sha256": "ce60d7c854d10b310c4e1705099d799a6ea008baa4288e668626f4a2f22943e1",
+      "trajectory_scoring": {
+        "mode": "neural_only",
+        "rule_weight": 0.0,
+        "learning_weight": 1.0
+      },
+      "sae": {
+        "mode": "ablate",
+        "checkpoint": "weights/sae/w256_k16_seed0.pt",
+        "checkpoint_sha256": "b5ce6e9b11415e38ccd22ee5498da58c28cee4c206797606d1d4a86d7c657fde",
+        "feature": 100,
+        "scale": 0.0
+      },
+      "checkpoint": "weights/pluto/pluto_1M_aux_cil.ckpt"
+    },
+    {
+      "case_id": "w256_k32_seed0_f75_zero",
+      "historical_label": "D08",
+      "role": "probe",
+      "model_id": "pluto",
+      "checkpoint_sha256": "ce60d7c854d10b310c4e1705099d799a6ea008baa4288e668626f4a2f22943e1",
+      "trajectory_scoring": {
+        "mode": "neural_only",
+        "rule_weight": 0.0,
+        "learning_weight": 1.0
+      },
+      "sae": {
+        "mode": "ablate",
+        "checkpoint": "weights/sae/w256_k32_seed0.pt",
+        "checkpoint_sha256": "8f65746cd1d51d267ee9f29a06895b0890e480f10236311471e79764e59294d6",
+        "feature": 75,
+        "scale": 0.0
+      },
+      "checkpoint": "weights/pluto/pluto_1M_aux_cil.ckpt"
+    },
+    {
+      "case_id": "w256_k64_seed0_f244_zero",
+      "historical_label": "D09",
+      "role": "probe",
+      "model_id": "pluto",
+      "checkpoint_sha256": "ce60d7c854d10b310c4e1705099d799a6ea008baa4288e668626f4a2f22943e1",
+      "trajectory_scoring": {
+        "mode": "neural_only",
+        "rule_weight": 0.0,
+        "learning_weight": 1.0
+      },
+      "sae": {
+        "mode": "ablate",
+        "checkpoint": "weights/sae/w256_k64_seed0.pt",
+        "checkpoint_sha256": "7b6053dd0918b0016c309031bafa6a107d96bf5a6dfae0db323cbe2ab175441f",
+        "feature": 244,
+        "scale": 0.0
+      },
+      "checkpoint": "weights/pluto/pluto_1M_aux_cil.ckpt"
+    },
+    {
+      "case_id": "w512_k32_seed0_f209_zero",
+      "historical_label": "D10",
+      "role": "probe",
+      "model_id": "pluto",
+      "checkpoint_sha256": "ce60d7c854d10b310c4e1705099d799a6ea008baa4288e668626f4a2f22943e1",
+      "trajectory_scoring": {
+        "mode": "neural_only",
+        "rule_weight": 0.0,
+        "learning_weight": 1.0
+      },
+      "sae": {
+        "mode": "ablate",
+        "checkpoint": "weights/sae/w512_k32_seed0.pt",
+        "checkpoint_sha256": "ac90445d96021f9c0a0c52bc843cb869aff0de4cd0b12ca06a3601043f56c939",
+        "feature": 209,
+        "scale": 0.0
+      },
+      "checkpoint": "weights/pluto/pluto_1M_aux_cil.ckpt"
+    },
+    {
+      "case_id": "w512_k64_seed0_f300_zero",
+      "historical_label": "D11",
+      "role": "probe",
+      "model_id": "pluto",
+      "checkpoint_sha256": "ce60d7c854d10b310c4e1705099d799a6ea008baa4288e668626f4a2f22943e1",
+      "trajectory_scoring": {
+        "mode": "neural_only",
+        "rule_weight": 0.0,
+        "learning_weight": 1.0
+      },
+      "sae": {
+        "mode": "ablate",
+        "checkpoint": "weights/sae/w512_k64_seed0.pt",
+        "checkpoint_sha256": "5b43dddb989ab5a53461111bf6f78bb4fbd12b5ad3b7e336bb660bd8eefc2118",
+        "feature": 300,
+        "scale": 0.0
+      },
+      "checkpoint": "weights/pluto/pluto_1M_aux_cil.ckpt"
+    },
+    {
+      "case_id": "w256_k16_seed0_f143_zero",
+      "historical_label": "D12",
+      "role": "probe",
+      "model_id": "pluto",
+      "checkpoint_sha256": "ce60d7c854d10b310c4e1705099d799a6ea008baa4288e668626f4a2f22943e1",
+      "trajectory_scoring": {
+        "mode": "neural_only",
+        "rule_weight": 0.0,
+        "learning_weight": 1.0
+      },
+      "sae": {
+        "mode": "ablate",
+        "checkpoint": "weights/sae/w256_k16_seed0.pt",
+        "checkpoint_sha256": "b5ce6e9b11415e38ccd22ee5498da58c28cee4c206797606d1d4a86d7c657fde",
+        "feature": 143,
+        "scale": 0.0
+      },
+      "checkpoint": "weights/pluto/pluto_1M_aux_cil.ckpt"
+    },
+    {
+      "case_id": "w1024_k64_seed0_f491_zero",
+      "historical_label": "D13",
+      "role": "probe",
+      "model_id": "pluto",
+      "checkpoint_sha256": "ce60d7c854d10b310c4e1705099d799a6ea008baa4288e668626f4a2f22943e1",
+      "trajectory_scoring": {
+        "mode": "neural_only",
+        "rule_weight": 0.0,
+        "learning_weight": 1.0
+      },
+      "sae": {
+        "mode": "ablate",
+        "checkpoint": "weights/sae/w1024_k64_seed0.pt",
+        "checkpoint_sha256": "d9c7c35ba505f82e6508c4eb78775f0205e31ac8dc7b513ed5402dc5d0a87521",
+        "feature": 491,
+        "scale": 0.0
+      },
+      "checkpoint": "weights/pluto/pluto_1M_aux_cil.ckpt"
+    },
+    {
+      "case_id": "w512_k64_seed0_f350_zero",
+      "historical_label": "D14",
+      "role": "probe",
+      "model_id": "pluto",
+      "checkpoint_sha256": "ce60d7c854d10b310c4e1705099d799a6ea008baa4288e668626f4a2f22943e1",
+      "trajectory_scoring": {
+        "mode": "neural_only",
+        "rule_weight": 0.0,
+        "learning_weight": 1.0
+      },
+      "sae": {
+        "mode": "ablate",
+        "checkpoint": "weights/sae/w512_k64_seed0.pt",
+        "checkpoint_sha256": "5b43dddb989ab5a53461111bf6f78bb4fbd12b5ad3b7e336bb660bd8eefc2118",
+        "feature": 350,
+        "scale": 0.0
+      },
+      "checkpoint": "weights/pluto/pluto_1M_aux_cil.ckpt"
+    },
+    {
+      "case_id": "w256_k32_seed0_f220_zero",
+      "historical_label": "D15",
+      "role": "probe",
+      "model_id": "pluto",
+      "checkpoint_sha256": "ce60d7c854d10b310c4e1705099d799a6ea008baa4288e668626f4a2f22943e1",
+      "trajectory_scoring": {
+        "mode": "neural_only",
+        "rule_weight": 0.0,
+        "learning_weight": 1.0
+      },
+      "sae": {
+        "mode": "ablate",
+        "checkpoint": "weights/sae/w256_k32_seed0.pt",
+        "checkpoint_sha256": "8f65746cd1d51d267ee9f29a06895b0890e480f10236311471e79764e59294d6",
+        "feature": 220,
+        "scale": 0.0
+      },
+      "checkpoint": "weights/pluto/pluto_1M_aux_cil.ckpt"
+    },
+    {
+      "case_id": "w256_k16_seed0_f159_zero",
+      "historical_label": "D16",
+      "role": "probe",
+      "model_id": "pluto",
+      "checkpoint_sha256": "ce60d7c854d10b310c4e1705099d799a6ea008baa4288e668626f4a2f22943e1",
+      "trajectory_scoring": {
+        "mode": "neural_only",
+        "rule_weight": 0.0,
+        "learning_weight": 1.0
+      },
+      "sae": {
+        "mode": "ablate",
+        "checkpoint": "weights/sae/w256_k16_seed0.pt",
+        "checkpoint_sha256": "b5ce6e9b11415e38ccd22ee5498da58c28cee4c206797606d1d4a86d7c657fde",
+        "feature": 159,
+        "scale": 0.0
+      },
+      "checkpoint": "weights/pluto/pluto_1M_aux_cil.ckpt"
+    },
+    {
+      "case_id": "w512_k16_seed0_f379_zero",
+      "historical_label": "D17",
+      "role": "probe",
+      "model_id": "pluto",
+      "checkpoint_sha256": "ce60d7c854d10b310c4e1705099d799a6ea008baa4288e668626f4a2f22943e1",
+      "trajectory_scoring": {
+        "mode": "neural_only",
+        "rule_weight": 0.0,
+        "learning_weight": 1.0
+      },
+      "sae": {
+        "mode": "ablate",
+        "checkpoint": "weights/sae/w512_k16_seed0.pt",
+        "checkpoint_sha256": "5e12c4c8428e582de7ae0a6ae6dc4b8aac26ef58621e69a4d1fd029e5288593d",
+        "feature": 379,
+        "scale": 0.0
+      },
+      "checkpoint": "weights/pluto/pluto_1M_aux_cil.ckpt"
+    },
+    {
+      "case_id": "w256_k32_seed0_f40_zero",
+      "historical_label": "D18",
+      "role": "probe",
+      "model_id": "pluto",
+      "checkpoint_sha256": "ce60d7c854d10b310c4e1705099d799a6ea008baa4288e668626f4a2f22943e1",
+      "trajectory_scoring": {
+        "mode": "neural_only",
+        "rule_weight": 0.0,
+        "learning_weight": 1.0
+      },
+      "sae": {
+        "mode": "ablate",
+        "checkpoint": "weights/sae/w256_k32_seed0.pt",
+        "checkpoint_sha256": "8f65746cd1d51d267ee9f29a06895b0890e480f10236311471e79764e59294d6",
+        "feature": 40,
+        "scale": 0.0
+      },
+      "checkpoint": "weights/pluto/pluto_1M_aux_cil.ckpt"
+    },
+    {
+      "case_id": "w256_k32_seed0_f205_zero",
+      "historical_label": "D19",
+      "role": "probe",
+      "model_id": "pluto",
+      "checkpoint_sha256": "ce60d7c854d10b310c4e1705099d799a6ea008baa4288e668626f4a2f22943e1",
+      "trajectory_scoring": {
+        "mode": "neural_only",
+        "rule_weight": 0.0,
+        "learning_weight": 1.0
+      },
+      "sae": {
+        "mode": "ablate",
+        "checkpoint": "weights/sae/w256_k32_seed0.pt",
+        "checkpoint_sha256": "8f65746cd1d51d267ee9f29a06895b0890e480f10236311471e79764e59294d6",
+        "feature": 205,
+        "scale": 0.0
+      },
+      "checkpoint": "weights/pluto/pluto_1M_aux_cil.ckpt"
+    },
+    {
+      "case_id": "w1024_k16_seed0_f679_zero",
+      "historical_label": "D20",
+      "role": "probe",
+      "model_id": "pluto",
+      "checkpoint_sha256": "ce60d7c854d10b310c4e1705099d799a6ea008baa4288e668626f4a2f22943e1",
+      "trajectory_scoring": {
+        "mode": "neural_only",
+        "rule_weight": 0.0,
+        "learning_weight": 1.0
+      },
+      "sae": {
+        "mode": "ablate",
+        "checkpoint": "weights/sae/w1024_k16_seed0.pt",
+        "checkpoint_sha256": "5ab9fb2b21e5df75903f67e2194241779ad39d76782296d3a2808549febf663b",
+        "feature": 679,
+        "scale": 0.0
+      },
+      "checkpoint": "weights/pluto/pluto_1M_aux_cil.ckpt"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "seed": 20261019,
+  "native_dt_s": 0.1,
+  "frames": 301,
+  "maneuvers": [
+    "straight",
+    "left",
+    "right",
+    "uturn"
+  ],
+  "families": [
+    "flow",
+    "conflict",
+    "pedestrian",
+    "ebike",
+    "mixed"
+  ],
+  "repetitions_per_maneuver_family": 25,
+  "densities": {
+    "low": [
+      2,
+      5
+    ],
+    "medium": [
+      6,
+      10
+    ],
+    "high": [
+      12,
+      17
+    ]
+  },
+  "speed_bands_mps": {
+    "slow": [
+      2.5,
+      4
+    ],
+    "urban": [
+      4,
+      7
+    ],
+    "brisk": [
+      7,
+      10
+    ]
+  },
+  "background_repair": {
+    "version": "east-conservative-interaction-v1",
+    "parent_manifest_sha256": "6233dc306ebfe3246d1a8b898607fd8829a98a86a81cb18dbef40a6cf1ca7495",
+    "warmup_ego_corridor_clear_seconds": 3.0,
+    "warmup_clearance_m": 1.5,
+    "all_actors_visible_at_reset": true,
+    "vehicles_per_density": {
+      "low": 3,
+      "medium": 5,
+      "high": 8
+    },
+    "maximum_pedestrians": 2,
+    "maximum_cyclists": 2,
+    "policy": "native IDM cars plus gap/yield supervision; continuous reactive walkers",
+    "legal_right_of_way": "not established: conservative unsignalized interaction assumption"
+  }
+}

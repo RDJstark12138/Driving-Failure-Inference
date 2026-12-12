@@ -1,0 +1,169 @@
+{
+  "schema": "autodiagnose.carl.casebook.v1",
+  "source_casebook_sha256": "db4b0254360daf93174c32aa5bf1e139745d1113c8597787d356a8dd55647b28",
+  "model_profile_id": "carl_native_sae_off_east500",
+  "layer": "carl.policy_head",
+  "dim": 256,
+  "cases": [
+    {
+      "case_id": "CARL-D001",
+      "dictionary_sha256": "3ad64cec7f18e89c69d1610eb2336ba07ef58681e8ceb82442c56f5616780f58",
+      "width": 1024,
+      "k": 16,
+      "feature_id": 739,
+      "attenuation": 0.0
+    },
+    {
+      "case_id": "CARL-D002",
+      "dictionary_sha256": "e29e831e9a454bdb8c40546589b397bc64e0b7566c00feb698d212f68a80d8ea",
+      "width": 1024,
+      "k": 32,
+      "feature_id": 817,
+      "attenuation": 0.0
+    },
+    {
+      "case_id": "CARL-D003",
+      "dictionary_sha256": "f00e3f5e3883395dc5256a3313593f8221750b380ec421ed6e381ae009d9c38f",
+      "width": 512,
+      "k": 32,
+      "feature_id": 491,
+      "attenuation": 0.0
+    },
+    {
+      "case_id": "CARL-D004",
+      "dictionary_sha256": "56ae3ee0db28d1872a1d441814edbb9f261c2369daaca1dc3203d52f3e4a66fd",
+      "width": 2048,
+      "k": 16,
+      "feature_id": 486,
+      "attenuation": 0.0
+    },
+    {
+      "case_id": "CARL-D005",
+      "dictionary_sha256": "f00e3f5e3883395dc5256a3313593f8221750b380ec421ed6e381ae009d9c38f",
+      "width": 512,
+      "k": 32,
+      "feature_id": 352,
+      "attenuation": 0.0
+    },
+    {
+      "case_id": "CARL-D006",
+      "dictionary_sha256": "97f0122a7a426fc572dea75a70ec4be89f0e26baa844291a11cd271e74e8caec",
+      "width": 1024,
+      "k": 64,
+      "feature_id": 885,
+      "attenuation": 0.0
+    },
+    {
+      "case_id": "CARL-D007",
+      "dictionary_sha256": "e29e831e9a454bdb8c40546589b397bc64e0b7566c00feb698d212f68a80d8ea",
+      "width": 1024,
+      "k": 32,
+      "feature_id": 788,
+      "attenuation": 0.0
+    },
+    {
+      "case_id": "CARL-D008",
+      "dictionary_sha256": "56ae3ee0db28d1872a1d441814edbb9f261c2369daaca1dc3203d52f3e4a66fd",
+      "width": 2048,
+      "k": 16,
+      "feature_id": 789,
+      "attenuation": 0.0
+    },
+    {
+      "case_id": "CARL-D009",
+      "dictionary_sha256": "e29e831e9a454bdb8c40546589b397bc64e0b7566c00feb698d212f68a80d8ea",
+      "width": 1024,
+      "k": 32,
+      "feature_id": 702,
+      "attenuation": 0.0
+    },
+    {
+      "case_id": "CARL-D010",
+      "dictionary_sha256": "5a5b67eb3bf4607ed08937cca257fa7916f9ec7037de019ad3aff653f2716e8d",
+      "width": 512,
+      "k": 16,
+      "feature_id": 352,
+      "attenuation": 0.0
+    },
+    {
+      "case_id": "CARL-D011",
+      "dictionary_sha256": "c2f71430520f58916383e1f0dc6e63783b08edab4736917014e777927f105c62",
+      "width": 2048,
+      "k": 32,
+      "feature_id": 486,
+      "attenuation": 0.0
+    },
+    {
+      "case_id": "CARL-D012",
+      "dictionary_sha256": "e29e831e9a454bdb8c40546589b397bc64e0b7566c00feb698d212f68a80d8ea",
+      "width": 1024,
+      "k": 32,
+      "feature_id": 612,
+      "attenuation": 0.0
+    },
+    {
+      "case_id": "CARL-D013",
+      "dictionary_sha256": "2a4afc75189d13f9a6320365911f4f9b08488c490386cd1373e75d28928621b7",
+      "width": 512,
+      "k": 64,
+      "feature_id": 349,
+      "attenuation": 0.0
+    },
+    {
+      "case_id": "CARL-D014",
+      "dictionary_sha256": "f00e3f5e3883395dc5256a3313593f8221750b380ec421ed6e381ae009d9c38f",
+      "width": 512,
+      "k": 32,
+      "feature_id": 318,
+      "attenuation": 0.0
+    },
+    {
+      "case_id": "CARL-D015",
+      "dictionary_sha256": "2a4afc75189d13f9a6320365911f4f9b08488c490386cd1373e75d28928621b7",
+      "width": 512,
+      "k": 64,
+      "feature_id": 3,
+      "attenuation": 0.0
+    },
+    {
+      "case_id": "CARL-D016",
+      "dictionary_sha256": "5a5b67eb3bf4607ed08937cca257fa7916f9ec7037de019ad3aff653f2716e8d",
+      "width": 512,
+      "k": 16,
+      "feature_id": 417,
+      "attenuation": 0.0
+    },
+    {
+      "case_id": "CARL-D017",
+      "dictionary_sha256": "3ad64cec7f18e89c69d1610eb2336ba07ef58681e8ceb82442c56f5616780f58",
+      "width": 1024,
+      "k": 16,
+      "feature_id": 885,
+      "attenuation": 0.0
+    },
+    {
+      "case_id": "CARL-D018",
+      "dictionary_sha256": "e29e831e9a454bdb8c40546589b397bc64e0b7566c00feb698d212f68a80d8ea",
+      "width": 1024,
+      "k": 32,
+      "feature_id": 999,
+      "attenuation": 0.0
+    },
+    {
+      "case_id": "CARL-D019",
+      "dictionary_sha256": "56ae3ee0db28d1872a1d441814edbb9f261c2369daaca1dc3203d52f3e4a66fd",
+      "width": 2048,
+      "k": 16,
+      "feature_id": 285,
+      "attenuation": 0.0
+    },
+    {
+      "case_id": "CARL-D020",
+      "dictionary_sha256": "0fd6ab52c8293bc7a68a57d8c9360c2eaef861318bbd3bd2557d18f82120e35f",
+      "width": 2048,
+      "k": 64,
+      "feature_id": 1087,
+      "attenuation": 0.0
+    }
+  ]
+}

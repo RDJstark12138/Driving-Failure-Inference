@@ -1,0 +1,38 @@
+{
+  "name": "rule_expert",
+  "label": "rule expert",
+  "entrypoint": "algorithms.planning.rule_expert.planner:RuleExpertPlanner",
+  "environment": "head-core",
+  "modes": [
+    "sim"
+  ],
+  "output": "trajectory",
+  "timeout": 10,
+  "config": {
+    "target_speed_mps": 3.0
+  },
+  "mode_overrides": {
+    "sim": {
+      "controller": {
+        "longitudinal_mode": "next_step_speed",
+        "speed_policy": "simulation_tracking",
+        "stop_threshold_mps": 0.05
+      }
+    }
+  },
+  "requires": [
+    "localization",
+    "objects",
+    "route"
+  ],
+  "engine": {
+    "backends": [
+      "native",
+      "ros"
+    ],
+    "batch": true,
+    "devices": [
+      "cpu"
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "autodiagnose.target-profiles.v1",
+  "profiles": {
+    "pluto_rule1_learn0_repaired_v3": {
+      "map_id": "east",
+      "max_steps": 600,
+      "warmup_steps": 21,
+      "npc_policy": "reactive_conservative",
+      "model_id": "pluto",
+      "label": "Pluto 规则选轨",
+      "checkpoint_sha256": "ce60d7c854d10b310c4e1705099d799a6ea008baa4288e668626f4a2f22943e1",
+      "replan_frequency": 5,
+      "trajectory_scoring": {
+        "mode": "hybrid",
+        "rule_weight": 1,
+        "learning_weight": 0
+      }
+    },
+    "pluto_rule0_learn1_repaired_v3": {
+      "map_id": "east",
+      "max_steps": 600,
+      "warmup_steps": 21,
+      "npc_policy": "reactive_conservative",
+      "model_id": "pluto",
+      "label": "Pluto 神经选轨",
+      "checkpoint_sha256": "ce60d7c854d10b310c4e1705099d799a6ea008baa4288e668626f4a2f22943e1",
+      "replan_frequency": 5,
+      "trajectory_scoring": {
+        "mode": "neural_only",
+        "rule_weight": 0,
+        "learning_weight": 1
+      }
+    },
+    "carl_native_sae_off_east500": {
+      "map_id": "east",
+      "max_steps": 600,
+      "warmup_steps": 21,
+      "npc_policy": "reactive_conservative",
+      "model_id": "carl",
+      "label": "CaRL 原生",
+      "checkpoint_sha256": "b3d7c9f687743dd3a9b2377b177ada37dc4ae7c9a563a853c18b3158b8d2954d",
+      "replan_frequency": 1,
+      "upstream_revision": "2677d1477193ecb5eb41ad8d7e4eda78057fd8a9"
+    },
+    "driverl_2400_east500": {
+      "map_id": "east",
+      "max_steps": 600,
+      "warmup_steps": 21,
+      "npc_policy": "reactive_conservative",
+      "model_id": "driverl_2400",
+      "label": "DriveRL-2400 teacher",
+      "checkpoint_sha256": "d7b1fdd06e1aadf4dc429b014807534f3b2028a4137f47f8fdb2a0620e3cb27b",
+      "replan_frequency": 2,
+      "update": 2400,
+      "config_sha256": "0521575f25e0c24327646a07f07f815c80dafead2dcfc98b486480eae1d15e2a",
+      "upstream_revision": "73f4cd3bdc2afe3ea042b3dd276b025cdc5d83f4"
+    }
+  }
+}

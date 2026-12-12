@@ -1,0 +1,6 @@
+# Separate Linux environment for the recorded TabPFN-3.5 predictor.
+numpy==1.26.4
+scipy==1.13.1
+scikit-learn==1.6.1
+torch==2.5.1
+tabpfn==10.3.0

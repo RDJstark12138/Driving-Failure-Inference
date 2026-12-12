@@ -1,0 +1,41 @@
+{
+  "schema": "behavior_diagnostics.v6.prefix_event_contract.v1",
+  "input": {
+    "history": "Only physical frames with time_s <= explicit current_time_s, no future frames or archived outcomes.",
+    "frame_fields": [
+      "state_index",
+      "time_s",
+      "stage",
+      "actors"
+    ],
+    "actor_fields": [
+      "id",
+      "ego",
+      "x",
+      "y",
+      "vx",
+      "vy",
+      "speed_mps",
+      "heading",
+      "length",
+      "width",
+      "kind"
+    ],
+    "static_context": "Only source-bound static geometry polylines. navigation_reference, saved metrics, future replay, outcome flags, and aggregate_score arrays are not inputs."
+  },
+  "candidate": "A present actor whose observed OBB clearance <= 1m, or whose finite prefix forecasts show sampled overlap, unresolved between-sample separation, or computationally truncated lane alternatives. Other incomplete hypotheses without such evidence remain unresolved_hypothesis_context. Reasons are separate fields: uncertainty is never called confirmed overlap. Turning does not end or exclude the observed interaction.",
+  "event_support": "Actor events may bridge up to0.5s grace, but active_state_indices, inactive_grace_state_indices and exact active_runs remain separate. start/end is an envelope, never a continuous support duration. Source ego identity and actor roles are fixed across the prefix.",
+  "predictions": [
+    "current velocity / fixed heading",
+    "past0.3s turning and acceleration",
+    "past0.8s turning and acceleration",
+    "compatible static lane centerline continuations"
+  ],
+  "prediction_limits": "No statistical coverage guarantee. Lane centerline positions and interpolated body headings are continuous; vertex tangent averages define the declared heading model. Lane endpoints remain incomplete, never held as padded future states. Missing history or map support is explicit.",
+  "conditional_action_need": "True only when every complete nominal ego/actor pair in this declared finite family has sampled overlap and at least one response action is certified separated for every complete pair; incomplete hypotheses or deficient history block the claim. It remains a model-conditional action contrast, not physical response obligation.",
+  "safe_action": "scene_actions cover every present actor, using pair rollouts for reachable actors and conservative all-action reachability circles for far actors. local_pair_actions are explicitly actor-only. Certified only within declared rollouts: sampled OBB clearance minus a bound on between-sample body motion is positive against every present actor hypothesis.",
+  "ability_defect_admissible": false,
+  "scores": "The event engine emits no six-axis aggregate_score or deadline. The parent adapter must keep candidate detection, uncertainty, measured response, and externally validated defect criteria separate.",
+  "future_usage": "Observed future can only be used by a separate retrospective auditor, never by evaluate_prefix.",
+  "forecast_clearance": "Forecast sample clearance values are conservative lower bounds (circumscribed-body bound when well separated, exact polygon distance nearby). They are not measured actual future distance. Observed_gap_m uses current exact rectangle distance."
+}
