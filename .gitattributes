@@ -1,0 +1,2 @@
+# Checksums in the scenario catalog are over the original LF bytes.
+assets/maps/east/*.json text eol=lf

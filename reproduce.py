@@ -25,7 +25,9 @@ def figure3(t):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--figure',choices=['3a','all'],default='3a')
+    from analysis.source import ITEMS, build
+    p.add_argument('--figure', choices=['3a', 'all', *sorted(ITEMS)], default='3a',
+                   help='Use a publication label such as Fig_S1 or Table_S2.')
     p.add_argument('--verify-initial',action='store_true',help='Also recompute the nuPlan D-optimal design')
     a=p.parse_args()
     t=TJ()
@@ -33,12 +35,15 @@ def main():
     results=[r for r in rows if r['panel']=='a']
     assert [r['failures'] for r in results if r['tests']==100]==[42,33,16]
     assert all(r['pool_failures']==66 for r in results)
-    dump(OUT/'Fig3a.csv',results)
-    from analysis.plots import plot3
-    plot3(results)
-    for r in results:
-        if r['tests']==100:print(r['method'],f"{r['failures']}/{r['pool_failures']} = {r['coverage_pct']:.1f}%")
-    if a.figure=='all':
-        from analysis.source import build
-        build(t,rows,a.verify_initial)
-if __name__=='__main__':main()
+    if a.figure in ('3a', 'Fig3', 'all'):
+        dump(OUT/'Fig3a.csv', results)
+        from analysis.plots import plot3, display_method
+        plot3(results)
+        for r in results:
+            if r['tests'] == 100:
+                print(display_method(r['method']), f"{r['failures']}/{r['pool_failures']} = {r['coverage_pct']:.1f}%")
+    if a.figure != '3a':
+        build(t, rows, a.verify_initial, a.figure)
+
+if __name__ == '__main__':
+    main()

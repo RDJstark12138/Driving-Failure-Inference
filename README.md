@@ -6,7 +6,9 @@
 
 This is the official code repository for the paper above. It contains the implementation of the proposed method and the scripts for reproducing the figures and tables from the recorded experiments.
 
-Which scenarios will expose a new driving algorithm’s weaknesses, and which driving criteria will it fail? The method uses the responses of previously tested models to select informative scenarios for a new target. With 100 of 500 TJ-iCity scenarios tested, TabPFN identified **63.6% of Pluto Hybrid’s at-fault collision failures**, compared with 50.0% for SVD and 24.2% for the recorded random sequence.
+Which scenarios will expose a new driving algorithm’s weaknesses, and which driving criteria will it fail? The method uses the responses of previously tested models to select informative scenarios for a new target. The three target algorithms on TJ-iCity are Rule Expert, Pluto Hybrid and DriveRL, the reinforcement learning policy in DriveZero. Pluto Hybrid is also evaluated on nuPlan. PLUTO and CaRL provide the base models for feature interventions.
+
+With 100 of 500 TJ-iCity scenarios tested, the proposed method (TabPFN) identified **63.6% of Pluto Hybrid’s at-fault collision failures**, compared with 50.0% for the low-rank comparator (SVD) and 24.2% for the recorded random sequence.
 
 ## Framework
 
@@ -44,11 +46,11 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-Set `data_root`, `output` and `private_root` in [configs/release.json](configs/release.json). Paths are resolved from the checkout. NC_CONFIG selects a different JSON file. NC_DATA_ROOT, NC_OUTPUT and NC_PRIVATE_ROOT override those locations. Analysis requires no private directory. Run Python with assertions enabled. Use separate environments for the simulation stack, TJ-iCity inference and nuPlan inference.
+To customize the default paths, set `data_root`, `output` and `private_root` in [configs/release.json](configs/release.json). Paths are resolved from the checkout. NC_CONFIG selects a different JSON file. NC_DATA_ROOT, NC_OUTPUT and NC_PRIVATE_ROOT override those locations. Analysis requires no private directory. Run Python with assertions enabled. Use separate environments for the simulation stack, TJ-iCity inference and nuPlan inference.
 
 ## Data and Model Weights
 
-The [companion dataset](https://huggingface.co/datasets/DFI-Research/Driving-Failure-Inference) contains the response matrices, target scores, test sequences, prediction arrays and diagnostic records. The [Source Data archive](https://huggingface.co/datasets/DFI-Research/Driving-Failure-Inference/blob/main/Source_Data.zip) provides a CSV for each quantitative figure or table. The numerical analysis uses these records directly. The resources below support additional checks and model inference.
+The [companion dataset](https://huggingface.co/datasets/DFI-Research/Driving-Failure-Inference) contains the response matrices, target scores, test sequences, prediction arrays and diagnostic records. The [Source Data archive](https://huggingface.co/datasets/DFI-Research/Driving-Failure-Inference/blob/main/Source_Data.zip) provides a CSV for each quantitative figure or table. The numerical analysis uses these records directly. The [model manifest](https://huggingface.co/datasets/DFI-Research/Driving-Failure-Inference/blob/main/tjicity/model_manifest.csv) identifies the 40 interventions by base model, sparse dictionary and feature index. It contains no checkpoint tensors. Replaying the published numerical analysis requires no model weights.
 
 - [TJ-iCity pinned distribution](https://huggingface.co/datasets/GALLERVICH/TJ-iCity/tree/939f527720630ba6d43c71f560a598bc7b0a9e4f/releases/20261208/tj-icity) contains TJ-iCity.zip. Run `python -m analysis.verify_scenes /path/to/TJ-iCity.zip` to verify the nested reference archive without unpickling it. The 1,500 files match the experimental inputs.
 - [PLUTO](https://github.com/jchengai/pluto) and [CaRL](https://github.com/autonomousvision/CaRL/tree/2677d1477193ecb5eb41ad8d7e4eda78057fd8a9/nuPlan) provide the planner sources. CaRL uses nuplan_51892_1B/model_best.pth. The PLUTO file is pluto_1M_aux_cil.ckpt. Match the model manifest digests. The model manifest pairs each fixed base with the corresponding SAE dictionary and feature index. For DriveRL, verify checkpoint_2400.pt against algorithms/models/target_profiles.json.
@@ -110,9 +112,19 @@ The first command regenerates 17 CSV files, numerical plots in PDF and PNG, the 
 
 | Material | Analysis | Files under `results/Source_Data/` |
 |---|---|---|
-| Supplementary Figs. 1–2 | Paired changes in average precision and SVD rankings | `Fig_S1.csv`, `Fig_S2.csv` |
-| Supplementary Figs. 3–5 | Initial replay, nine TJ-iCity criteria and six nuPlan objectives | `Fig_S3.csv` through `Fig_S5.csv` |
-| Supplementary Tables 1–4 | Valid outcomes, historical control, matched pairs and predictor settings | `Table_S1.csv` through `Table_S4.csv` |
+| Supplementary Fig. 1 | Six nuPlan objectives | `Fig_S1.csv` |
+| Supplementary Fig. 2 | Nine TJ-iCity criteria | `Fig_S2.csv` |
+| Supplementary Fig. 3 | Low-rank predictions and selections by round | `Fig_S3.csv` |
+| Supplementary Fig. 4 | Paired changes in average precision | `Fig_S4.csv` |
+| Supplementary Fig. 5 | Initial collision replay | `Fig_S5.csv` |
+| Supplementary Table 1 | Historical failure propensity and proposed method | `Table_S1.csv` |
+| Supplementary Table 2 | Matched collision outcomes | `Table_S2.csv` |
+| Supplementary Table 3 | Model and numerical settings | `Table_S3.csv` |
+| Supplementary Table 4 | Failures and valid outcomes by target and criterion | `Table_S4.csv` |
+
+To regenerate one result, use its filename without the extension. For example, `python reproduce.py --figure Fig_S1` produces the six nuPlan curves and their CSV, and `python reproduce.py --figure Table_S2` produces the paired outcomes. Only `--figure all` rebuilds the complete archive. The plot labels Proposed and Low-rank correspond to the archived TabPFN and SVD methods. Figure 7c compares selection strategies.
+
+Compare your regenerated CSV files with the downloaded archive using `python -m analysis.verify_source`. The plots reproduce the numerical results. The publication also includes illustrations and annotations.
 
 <details>
 <summary>Implementation details and experimental settings</summary>
@@ -158,8 +170,8 @@ The TJ-iCity analysis uses the 100-test protocol. The reproduction commands sele
 
 ## Citation
 
-Shuo Yang, Yuhang Dai, Jing Min, Hui Sun and Yanjun Huang. *Inferring Failure Patterns of Autonomous Driving Algorithms from Cross-Model Behavioral Responses*. Manuscript. DOI pending.
+Shuo Yang, Yuhang Dai, Jing Min, Meng Li and Yanjun Huang. *Inferring Failure Patterns of Autonomous Driving Algorithms from Cross-Model Behavioral Responses*. Manuscript.
 
 ## License
 
-See [Third-party notices](THIRD_PARTY_NOTICES.md) for the upstream licenses. The license for new contributions is pending author confirmation.
+See [Third-party notices](THIRD_PARTY_NOTICES.md) for the upstream licenses. The authors license their original contributions for non-commercial research only. Commercial use requires prior written permission from the respective rights holders. Third-party software, data and models remain subject to their original licenses.
